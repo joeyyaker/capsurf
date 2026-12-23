@@ -1,0 +1,45 @@
+gap  width cover | exact share | all faces grown | edges grown x ln/pi | edges + cover term
+ 10    60  None | 0.16969 | 0.17099 (1.008) | 0.06984 (0.412) | 0.06984 (0.412)
+ 10    60   200 | 0.16937 | 0.17066 (1.008) | 0.06964 (0.411) | 0.06970 (0.412)
+ 10    60    50 | 0.16565 | 0.16689 (1.008) | 0.06702 (0.405) | 0.06990 (0.422)
+ 10    60    20 | 0.16043 | 0.16153 (1.007) | 0.05914 (0.369) | 0.07874 (0.491)
+ 10    60     5 | 0.24309 | 0.24391 (1.003) | 0.04382 (0.180) | 0.19643 (0.808)
+ 30   150  None | 0.06585 | 0.06630 (1.007) | 0.03108 (0.472) | 0.03108 (0.472)
+ 30   150   200 | 0.06527 | 0.06571 (1.007) | 0.03061 (0.469) | 0.03098 (0.475)
+ 30   150    50 | 0.06343 | 0.06382 (1.006) | 0.02676 (0.422) | 0.03495 (0.551)
+ 30   150    20 | 0.07660 | 0.07693 (1.004) | 0.02251 (0.294) | 0.05621 (0.734)
+ 30   150     5 | 0.20912 | 0.20942 (1.001) | 0.02044 (0.098) | 0.19875 (0.950)
+ 90   150  None | 0.03634 | 0.03657 (1.006) | 0.01928 (0.531) | 0.01928 (0.531)
+ 90   150   200 | 0.03709 | 0.03732 (1.006) | 0.01947 (0.525) | 0.02009 (0.542)
+ 90   150    50 | 0.04459 | 0.04483 (1.005) | 0.02002 (0.449) | 0.03038 (0.681)
+ 90   150    20 | 0.06871 | 0.06897 (1.004) | 0.02132 (0.310) | 0.05815 (0.846)
+ 90   150     5 | 0.20903 | 0.20932 (1.001) | 0.02381 (0.114) | 0.20445 (0.978)
+ 30   400  None | 0.05032 | 0.05066 (1.007) | 0.02370 (0.471) | 0.02370 (0.471)
+ 30   400   200 | 0.04623 | 0.04653 (1.007) | 0.02123 (0.459) | 0.02235 (0.484)
+ 30   400    50 | 0.04153 | 0.04173 (1.005) | 0.01411 (0.340) | 0.02657 (0.640)
+ 30   400    20 | 0.06009 | 0.06024 (1.002) | 0.01010 (0.168) | 0.05104 (0.849)
+ 30   400     5 | 0.20151 | 0.20163 (1.001) | 0.00815 (0.040) | 0.19745 (0.980)
+
+[exited with code 0]
+With the cut-off at T/300 (Martinis 2022, Eq. 25), not fitted here:
+  gap  10 width  60 cover None: every face grown 1.008   edges + cover term 1.012
+  gap  10 width  60 cover  200: every face grown 1.008   edges + cover term 1.011
+  gap  10 width  60 cover   50: every face grown 1.008   edges + cover term 1.012
+  gap  10 width  60 cover   20: every face grown 1.007   edges + cover term 1.028
+  gap  10 width  60 cover    5: every face grown 1.003   edges + cover term 1.071
+  gap  30 width 150 cover None: every face grown 1.007   edges + cover term 1.009
+  gap  30 width 150 cover  200: every face grown 1.007   edges + cover term 1.008
+  gap  30 width 150 cover   50: every face grown 1.006   edges + cover term 1.031
+  gap  30 width 150 cover   20: every face grown 1.004   edges + cover term 1.068
+  gap  30 width 150 cover    5: every face grown 1.001   edges + cover term 1.062
+  gap  90 width 150 cover None: every face grown 1.006   edges + cover term 1.026
+  gap  90 width 150 cover  200: every face grown 1.006   edges + cover term 1.032
+  gap  90 width 150 cover   50: every face grown 1.005   edges + cover term 1.100
+  gap  90 width 150 cover   20: every face grown 1.004   edges + cover term 1.136
+  gap  90 width 150 cover    5: every face grown 1.001   edges + cover term 1.084
+  gap  30 width 400 cover None: every face grown 1.007   edges + cover term 1.007
+  gap  30 width 400 cover  200: every face grown 1.007   edges + cover term 1.006
+  gap  30 width 400 cover   50: every face grown 1.005   edges + cover term 1.027
+  gap  30 width 400 cover   20: every face grown 1.002   edges + cover term 1.041
+  gap  30 width 400 cover    5: every face grown 1.001   edges + cover term 1.026
+every face grown: 1.001 to 1.008;  edges + cover term: 1.006 to 1.136 over 20 cases

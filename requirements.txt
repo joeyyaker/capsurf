@@ -1,0 +1,9 @@
+# Figures, numbers, tests and the tutorial (no field solver needed)
+numpy
+scipy
+matplotlib
+sympy
+pytest
+jupyterlab        # opens the tutorial notebooks; the tests run them through it
+# Optional, only for capsurf/examples/film_thickness.py and "independent_reference.py solve":
+# ngsolve

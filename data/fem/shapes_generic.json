@@ -1,0 +1,73 @@
+{
+ "cross": {
+  "drawing": "",
+  "X": 0.059574840328779605,
+  "pairs": [
+   {
+    "Cq": [
+     79.51175890623,
+     95.12315501767
+    ],
+    "X": 0.05975583305152115
+   },
+   {
+    "Cq": [
+     79.59344371095,
+     95.11752828691999
+    ],
+    "X": 0.05939384760603805
+   }
+  ],
+  "Cq_mid": 86.98890767253604,
+  "rule": 0.0003994587147203614,
+  "exact": 0.000401155225191637,
+  "rule_over_exact": -0.004229062379693893,
+  "exact_regions": {
+   "leads": 0.03175206260627329,
+   "pads": 0.7272574501001999,
+   "readout and drive": 0.051402979121248464,
+   "ground": 0.18958750817227826
+  },
+  "Cq_geometric": {
+   "palace": 84.98072822729631,
+   "exact": 80.39102148066016,
+   "exact_over_palace": -0.05400879519836721
+  }
+ },
+ "comb": {
+  "drawing": "",
+  "X": 0.0700539740032462,
+  "pairs": [
+   {
+    "Cq": [
+     78.48133886569921,
+     96.83412135332314
+    ],
+    "X": 0.07004618347291097
+   },
+   {
+    "Cq": [
+     78.53336859406973,
+     96.90284762314343
+    ],
+    "X": 0.07006176453358143
+   }
+  ],
+  "Cq_mid": 87.2060111228409,
+  "rule": 0.0004583086860337431,
+  "exact": 0.0004662808071900121,
+  "rule_over_exact": -0.01709725348618163,
+  "exact_regions": {
+   "pads": 0.9726848962469452,
+   "leads": 0.02024054435981979,
+   "readout and drive": 0.004288059658400474,
+   "ground": 0.0027864997348345027
+  },
+  "Cq_geometric": {
+   "palace": 85.19469877677855,
+   "exact": 80.06902018004577,
+   "exact_over_palace": -0.06016429038809967
+  }
+ },
+ "how": "Palace statics at 5 um edges (reach 0.8 mm), metal grown by +-1.5 um with the junction gap held, two mesh pairs, Cq with a 2 fF junction (the cross: the island's own capacitance, everything else at 0 V; the comb: across the junction, both islands floating); Cq_mid includes the 2 fF, Cq_geometric compares the two solvers without it (cq_two_solvers.py); exact field from the boundary-element solver (first cell 0.1 um, ratio 3.2), the coupler held at 0 V and its line beyond the cuts left out."
+}

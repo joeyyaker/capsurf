@@ -1,0 +1,23 @@
+\definecolor{figblue}{HTML}{257DE0}\definecolor{figorange}{HTML}{F47230}\definecolor{figsoft}{HTML}{666666}\definecolor{figink}{HTML}{191919}
+\definecolor{figfilm}{HTML}{8C8C8C}\definecolor{figsub}{HTML}{F1F1F1}
+\begin{tikzpicture}[x=0.58cm, y=0.82cm, font=\footnotesize, >={Stealth[length=3.5pt]}]
+\fill[figsub] (-10,-1.15) rectangle (4,-0.16);
+\fill[figsub] (1.1,-0.16) rectangle (4,0);
+\fill[figorange] (-10,-0.16) rectangle (1.1,0);
+\fill[figfilm] (-10,0) rectangle (1.1,0.16);
+\draw[figsoft, line width=0.4pt, densely dashed] (1.1,0) rectangle (2.3,0.16);
+\begin{scope}
+\clip (-10,-1.15) rectangle (4,4);
+\draw[figblue, line width=1.2pt, domain=0.05:11.1, samples=160, smooth, variable=\t] plot ({1.1-\t},{0.16+1.15/sqrt(\t)});
+\draw[figblue, line width=0.7pt, dash pattern=on 3pt off 1.5pt, domain=0.05:12.3, samples=160, smooth, variable=\t] plot ({2.3-\t},{0.16+1.15/sqrt(\t)});
+\end{scope}
+\draw[<->, figink, line width=0.5pt] (1.1,0.45) -- (2.3,0.45) node[right=1pt] {$b$};
+\draw[figink, dotted, line width=0.5pt] (0.75,0.16) -- (0.75,{0.16+1.15/sqrt(0.35)});
+\draw[figink, dotted, line width=0.5pt] (-6.5,0.16) -- (-6.5,{0.16+1.15/sqrt(7.6)});
+\node[below] at (0.75,-0.25) {$r_0$};
+\node[below] at (-6.5,-0.25) {$R$};
+\draw[<->, figsoft, line width=0.4pt] (-6.5,-0.8) -- (0.75,-0.8);
+\node[below, text=figsoft, font=\scriptsize] at (-2.9,-0.8) {the layer's energy: $\ln(R/r_0)$};
+\node[anchor=west] at (-10,3.55) {charge density $\propto\kappa/\sqrt r$};
+\node[anchor=north west, align=left, text=figsoft, font=\scriptsize] at (-10,3.25) {film, 3\,nm layer (orange), substrate;\\ $r$ from the edge, not to scale};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\definecolor{figblue}{HTML}{257DE0}\definecolor{figorange}{HTML}{F47230}\definecolor{figsoft}{HTML}{666666}\definecolor{figink}{HTML}{191919}\definecolor{figground}{HTML}{E3E3E3}
+\begin{tikzpicture}[x=0.62cm, y=0.5cm, font=\scriptsize, >={Stealth[length=3pt]}]
+\def\b{0.35}
+\fill[figground] (-0.5,-3.9) rectangle (11.5,-2.2);
+\draw[figink, line width=0.6pt] (-0.5,-2.2) -- (11.5,-2.2);
+\draw[figblue, line width=0.6pt, dash pattern=on 2.5pt off 1.5pt] (-0.5,-2.2+\b) -- (11.5,-2.2+\b);
+\draw[figorange, line width=0.6pt, dotted] (-0.5,-2.2-\b) -- (11.5,-2.2-\b);
+% left pad corner and lead (drawn)
+\draw[figink, line width=0.6pt] (-0.5,3) -- (3,3) -- (3,1.4) -- (5,1.4) -- (5,0.6) -- (3,0.6) -- (3,-1) -- (-0.5,-1);
+% right lead and pad (drawn)
+\draw[figink, line width=0.6pt] (11.5,3) -- (8,3) -- (8,1.4) -- (6,1.4) -- (6,0.6) -- (8,0.6) -- (8,-1) -- (11.5,-1);
+% grown by b, the facing lead ends kept
+\draw[figblue, line width=0.6pt, dash pattern=on 2.5pt off 1.5pt] (-0.5,3+\b) -- (3+\b,3+\b) -- (3+\b,1.4+\b) -- (5,1.4+\b) -- (5,0.6-\b) -- (3+\b,0.6-\b) -- (3+\b,-1-\b) -- (-0.5,-1-\b);
+\draw[figblue, line width=0.6pt, dash pattern=on 2.5pt off 1.5pt] (11.5,3+\b) -- (8-\b,3+\b) -- (8-\b,1.4+\b) -- (6,1.4+\b) -- (6,0.6-\b) -- (8-\b,0.6-\b) -- (8-\b,-1-\b) -- (11.5,-1-\b);
+% shrunk by b
+\draw[figorange, line width=0.6pt, dotted] (-0.5,3-\b) -- (3-\b,3-\b) -- (3-\b,1.4-\b) -- (5,1.4-\b) -- (5,0.6+\b) -- (3-\b,0.6+\b) -- (3-\b,-1+\b) -- (-0.5,-1+\b);
+\draw[figorange, line width=0.6pt, dotted] (11.5,3-\b) -- (8+\b,3-\b) -- (8+\b,1.4-\b) -- (6,1.4-\b) -- (6,0.6+\b) -- (8+\b,0.6+\b) -- (8+\b,-1+\b) -- (11.5,-1+\b);
+% labels
+\node at (1.2,1) {pad};
+\node at (9.8,1) {pad};
+\node at (5.5,3.05) {junction gap};
+\draw[<->, figink, line width=0.4pt] (5,2.45) -- (6,2.45);
+\node[text=figsoft] at (5.5,-3.35) {ground plane};
+\draw[figblue, line width=0.6pt, dash pattern=on 2.5pt off 1.5pt] (-0.5,4.4) -- (0.3,4.4) node[right, text=figblue] {$+b$};
+\draw[figorange, line width=0.6pt, dotted] (2.3,4.4) -- (3.1,4.4) node[right, text=figorange] {$-b$};
+\draw[figink, line width=0.6pt] (5.1,4.4) -- (5.9,4.4) node[right] {nominal};
+\end{tikzpicture}

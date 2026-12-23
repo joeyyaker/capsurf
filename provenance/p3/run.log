@@ -1,0 +1,90 @@
+Wenner 2011, Table S1 (eps_s = 10, 3 nm, eps 10)
+  c2: capacitance published 162 pF/m, conformal map (zero thickness) 162.3;  X = 39.8686 %/um
+  c7: capacitance published 161 pF/m, conformal map (zero thickness) 162.3;  X = 39.8686 %/um
+  c8: capacitance published 68 pF/m, conformal map (zero thickness) 69.1;  X = 23.6738 %/um
+  c9: capacitance published 85 pF/m, conformal map (zero thickness) 85.5;  X = 12.4906 %/um
+  c4: capacitance published 163 pF/m, conformal map (zero thickness) 162.3;  X = 39.8686 %/um
+  c10: capacitance published 85 pF/m, conformal map (zero thickness) 85.5;  X = 12.4906 %/um
+  Wenner 2011, etch 10 nm      c2     MS  published 2.3220e-03  predicted 2.3220e-03    +0.0 %   (calibration)
+  Wenner 2011, etch 10 nm      c2     SA  published 2.6240e-03  predicted 2.6240e-03    +0.0 %   (calibration)
+  Wenner 2011, etch 10 nm      c7     MS  published 2.3760e-03  predicted 2.3220e-03    -2.3 %
+  Wenner 2011, etch 10 nm      c7     SA  published 2.7350e-03  predicted 2.6240e-03    -4.1 %
+  Wenner 2011, etch 10 nm      c8     MS  published 1.3940e-03  predicted 1.4859e-03    +6.6 %
+  Wenner 2011, etch 10 nm      c8     SA  published 1.5940e-03  predicted 1.6652e-03    +4.5 %
+  Wenner 2011, etch 10 nm      c9     MS  published 8.4700e-04  predicted 8.5332e-04    +0.7 %
+  Wenner 2011, etch 10 nm      c9     SA  published 9.2800e-04  predicted 9.4793e-04    +2.1 %
+  Wenner 2011, no etch         c4     MS  published 3.0650e-03  predicted 3.0650e-03    +0.0 %   (calibration)
+  Wenner 2011, no etch         c4     SA  published 2.0110e-03  predicted 2.0110e-03    +0.0 %   (calibration)
+  Wenner 2011, no etch         c10    MS  published 1.0910e-03  predicted 1.0861e-03    -0.4 %
+  Wenner 2011, no etch         c10    SA  published 7.6400e-04  predicted 7.5588e-04    -1.1 %
+Wenner's cross-sections solved here in Wenner's layer model (boundary elements, 3 nm corner left out)
+  BEM c2 level 2: n=2966 C=162.4 pF/m  MS 2084  SA 2031  MA 44 ppm  X_thick 39.9068 %/um   [3 s]
+  BEM c2 level 3: n=5900 C=162.4 pF/m  MS 2084  SA 2027  MA 44 ppm   [5 s]
+  BEM c7 level 2: n=2756 C=161.4 pF/m  MS 2152  SA 2080  MA 36 ppm  X_thick 39.6588 %/um   [3 s]
+  BEM c7 level 3: n=5480 C=161.4 pF/m  MS 2152  SA 2077  MA 36 ppm   [4 s]
+  BEM c8 level 2: n=3266 C=69.1 pF/m  MS 1273  SA 1243  MA 26 ppm  X_thick 23.6550 %/um   [4 s]
+  BEM c8 level 3: n=6492 C=69.1 pF/m  MS 1273  SA 1241  MA 26 ppm   [7 s]
+  BEM c9 level 2: n=3296 C=85.5 pF/m  MS 766  SA 750  MA 15 ppm  X_thick 12.4864 %/um   [4 s]
+  BEM c9 level 3: n=6562 C=85.5 pF/m  MS 766  SA 749  MA 15 ppm   [7 s]
+  BEM c4 level 2: n=2798 C=163.6 pF/m  MS 2045  SA 2143  MA 45 ppm  X_thick 40.2297 %/um   [3 s]
+  BEM c4 level 3: n=5560 C=163.7 pF/m  MS 2045  SA 2140  MA 45 ppm   [4 s]
+  BEM c10 level 2: n=3128 C=85.7 pF/m  MS 747  SA 778  MA 15 ppm  X_thick 12.4280 %/um   [4 s]
+  BEM c10 level 3: n=6222 C=85.7 pF/m  MS 747  SA 777  MA 15 ppm   [6 s]
+  own BEM, etch 10 nm          c2     MS  published 2.0840e-03  predicted 2.0840e-03    +0.0 %   (calibration)
+  own BEM, etch 10 nm          c2     SA  published 2.0272e-03  predicted 2.0272e-03    +0.0 %   (calibration)
+  own BEM, etch 10 nm          c7     MS  published 2.1521e-03  predicted 2.0840e-03    -3.2 %
+  own BEM, etch 10 nm          c7     SA  published 2.0772e-03  predicted 2.0272e-03    -2.4 %
+  own BEM, etch 10 nm          c8     MS  published 1.2730e-03  predicted 1.3446e-03    +5.6 %
+  own BEM, etch 10 nm          c8     SA  published 1.2410e-03  predicted 1.3109e-03    +5.6 %
+  own BEM, etch 10 nm          c9     MS  published 7.6585e-04  predicted 7.7877e-04    +1.7 %
+  own BEM, etch 10 nm          c9     SA  published 7.4865e-04  predicted 7.6096e-04    +1.6 %
+    c2 MS: own BEM / Wenner - 1 = -10.2 %;  rule with the constant of our own c2 / Wenner - 1 = -10.2 %
+    c2 SA: own BEM / Wenner - 1 = -22.7 %;  rule with the constant of our own c2 / Wenner - 1 = -22.7 %
+    c7 MS: own BEM / Wenner - 1 = -9.4 %;  rule with the constant of our own c2 / Wenner - 1 = -12.3 %
+    c7 SA: own BEM / Wenner - 1 = -24.1 %;  rule with the constant of our own c2 / Wenner - 1 = -25.9 %
+    c8 MS: own BEM / Wenner - 1 = -8.7 %;  rule with the constant of our own c2 / Wenner - 1 = -3.5 %
+    c8 SA: own BEM / Wenner - 1 = -22.1 %;  rule with the constant of our own c2 / Wenner - 1 = -17.8 %
+    c9 MS: own BEM / Wenner - 1 = -9.6 %;  rule with the constant of our own c2 / Wenner - 1 = -8.1 %
+    c9 SA: own BEM / Wenner - 1 = -19.3 %;  rule with the constant of our own c2 / Wenner - 1 = -18.0 %
+  own BEM, no etch             c4     MS  published 2.0448e-03  predicted 2.0448e-03    +0.0 %   (calibration)
+  own BEM, no etch             c4     SA  published 2.1404e-03  predicted 2.1404e-03    +0.0 %   (calibration)
+  own BEM, no etch             c10    MS  published 7.4686e-04  predicted 7.6648e-04    +2.6 %
+  own BEM, no etch             c10    SA  published 7.7689e-04  predicted 7.9642e-04    +2.5 %
+    c4 MS: own BEM / Wenner - 1 = -33.3 %;  rule with the constant of our own c4 / Wenner - 1 = -33.3 %
+    c4 SA: own BEM / Wenner - 1 = +6.4 %;  rule with the constant of our own c4 / Wenner - 1 = +6.4 %
+    c10 MS: own BEM / Wenner - 1 = -31.5 %;  rule with the constant of our own c4 / Wenner - 1 = -29.7 %
+    c10 SA: own BEM / Wenner - 1 = +1.7 %;  rule with the constant of our own c4 / Wenner - 1 = +4.2 %
+Martinis 2022
+  formula check, Table II (50, 100): MS 1.420e-04 (printed 1.42e-4)  SA 2.744e-05 (printed 2.74e-5)
+  formula check, Table I (2.5, 4.5): loss MS 5.93e-6 (printed 5.93)  SA 3.57e-6 (printed 3.57)
+  MS: calibrated on Table II, Table I predicted 2.9749e-03 against printed 2.9650e-03: +0.3 %
+  SA: calibrated on Table II, Table I predicted 1.7943e-03 against printed 1.7850e-03: +0.5 %
+  formula at (a, b) = (1, 21): MS rule/formula - 1 = +4.4 %, SA +7.0 %   (capped R: +1.6, +2.5)
+  formula at (a, b) = (2.5, 22.5): MS rule/formula - 1 = +1.6 %, SA +2.3 %   (capped R: +1.6, +2.3)
+  formula at (a, b) = (2.5, 3.0): MS rule/formula - 1 = +4.5 %, SA +8.1 %   (capped R: +2.7, +4.8)
+  formula at (a, b) = (2.5, 4.5): MS rule/formula - 1 = +0.4 %, SA +0.4 %   (capped R: +0.4, +0.4)
+  formula at (a, b) = (2.5, 12.5): MS rule/formula - 1 = +0.2 %, SA +0.1 %   (capped R: +0.2, +0.1)
+  formula at (a, b) = (10, 15): MS rule/formula - 1 = +1.3 %, SA +1.8 %   (capped R: +1.3, +1.8)
+  formula at (a, b) = (25, 30): MS rule/formula - 1 = +3.4 %, SA +5.1 %   (capped R: +2.1, +3.0)
+  formula at (a, b) = (50, 100): MS rule/formula - 1 = +0.0 %, SA -0.1 %   (capped R: +0.0, -0.1)
+  formula at (a, b) = (100, 400): MS rule/formula - 1 = -0.2 %, SA -0.3 %   (capped R: -0.2, -0.3)
+  formula at (a, b) = (5, 155): MS rule/formula - 1 = +4.7 %, SA +6.8 %   (capped R: +1.4, +1.9)
+SesQ 2026, coplanar capacitors (Eq. 32)
+  SesQ CPC                     (10,15) MS  published 1.0903e-03  predicted 1.0903e-03    +0.0 %   (calibration)
+  SesQ CPC                     (5,15) MS  published 9.5273e-04  predicted 9.3605e-04    -1.8 %
+  SesQ CPC                     (5,30) MS  published 6.3929e-04  predicted 6.3482e-04    -0.7 %
+Lahtinen & Mottonen 2020, Fig. 6(a) (read off the figure)
+  Lahtinen 2020                5      MS  published 3.1120e-03  predicted 3.1861e-03    +2.4 %
+  Lahtinen 2020                5      SA  published 2.9840e-03  predicted 3.0895e-03    +3.5 %
+  Lahtinen 2020                10     MS  published 1.7750e-03  predicted 1.7750e-03    +0.0 %   (calibration)
+  Lahtinen 2020                10     SA  published 1.6800e-03  predicted 1.6800e-03    +0.0 %   (calibration)
+  Lahtinen 2020                15     MS  published 1.2890e-03  predicted 1.2543e-03    -2.7 %
+  Lahtinen 2020                15     SA  published 1.2340e-03  predicted 1.1727e-03    -5.0 %
+  Lahtinen 2020                20     MS  published 1.0560e-03  predicted 9.7848e-04    -7.3 %
+  Lahtinen 2020                20     SA  published 1.0170e-03  predicted 9.0761e-04   -10.8 %
+  MS: d(p w)/d ln w between neighbouring published points: [5, 10] 3.16e-3 um, [10, 15] 3.91e-3 um, [15, 20] 6.20e-3 um;  the rule's (and any thin edge's) slope: 2.63e-3 um
+  SA: d(p w)/d ln w between neighbouring published points: [5, 10] 2.71e-3 um, [10, 15] 4.22e-3 um, [15, 20] 6.36e-3 um;  the rule's (and any thin edge's) slope: 1.95e-3 um
+Same cross-section, same stack (eps_s 10, 3 nm, eps 10, metal 0.1 um), different methods; ppm
+  c4: MS: wenner_surface 3065, wenner_area 2234, martinis_formula 2963, own_bem_no_etch 2045   SA: wenner_surface 2011, wenner_area 2286, martinis_formula 1787, own_bem_no_etch 2140
+  c10: MS: wenner_surface 1091, martinis_formula 1041, own_bem_no_etch 747   SA: wenner_surface 764, martinis_formula 672, own_bem_no_etch 777
+wrote results.json

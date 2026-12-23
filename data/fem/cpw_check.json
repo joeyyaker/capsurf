@@ -1,0 +1,18 @@
+{
+ "exact": 0.00035038,
+ "h_um": [
+  16.0,
+  8.0,
+  4.0
+ ],
+ "p_mesh": [
+  9.669260159806e-05,
+  0.0001252055190224,
+  0.0001651831639932
+ ],
+ "recipe": 0.00033680484224055904,
+ "ratio": 0.9612558999958875,
+ "cutoff_per_h": 0.10729294514592107,
+ "exact_first_sampling": 0.00034985085732575517,
+ "note": "exact recomputed after the side-lookup fix (points 1 mrad off the metal, material checked); was 3.4985e-4"
+}

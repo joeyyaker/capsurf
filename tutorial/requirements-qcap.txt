@@ -1,0 +1,3 @@
+squadds[ml]>=0.5.5      # QCap; brings PyTorch and numba, a large install
+shapely>=2
+gdstk

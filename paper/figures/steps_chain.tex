@@ -1,0 +1,11 @@
+\definecolor{figblue}{HTML}{257DE0}\definecolor{figsoft}{HTML}{666666}\definecolor{figink}{HTML}{191919}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=4pt]},
+  stepbox/.style={draw=figink, line width=0.6pt, rounded corners=3pt, align=center, inner sep=4pt, minimum width=5.2cm},
+  resultbox/.style={stepbox, draw=figblue, line width=0.8pt},
+  lab/.style={text=figsoft, font=\scriptsize, right=3pt}]
+\node[stepbox] (c) at (0,3.4) {two capacitance solves\\[2pt] $C_-=56.65$\,fF,\ \ $C_+=60.05$\,fF};
+\node[stepbox] (x) at (0,1.7) {slope\\[2pt] $X=0.0194\,\mu\mathrm{m}^{-1}$};
+\node[resultbox] (p) at (0,0) {participation under the metal\\[2pt] ${\color{figblue}p_\mathrm{MS}=1.47\times10^{-4}}$\\[1pt] {\color{figsoft}\scriptsize boundary elements: $1.47\times10^{-4}$}};
+\draw[->, figink, line width=0.6pt] (c) -- node[lab] {$\ln(C_+/C_-)/2b$} (x);
+\draw[->, figink, line width=0.6pt] (x) -- node[lab] {$KX\ln(R/r_0)$} (p);
+\end{tikzpicture}

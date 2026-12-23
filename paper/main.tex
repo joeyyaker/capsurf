@@ -1,0 +1,1256 @@
+\documentclass[aps,prapplied,twocolumn,floatfix,nofootinbib,superscriptaddress,10pt]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{epstopdf}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{bigints}
+\usepackage{xcolor}
+\usepackage{braket}
+\usepackage[normalem]{ulem}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\umt}{\,\textmu m}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\el}{\varepsilon_\ell}
+\newcommand{\es}{\varepsilon_s}
+\newcommand{\eo}{\varepsilon_0}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\usepackage{textcomp,xcolor}
+\definecolor{figorange}{HTML}{F47230}
+\newcommand{\kbox}{{\setlength{\fboxsep}{1.2pt}\fcolorbox{figorange}{white}{$\kappa^2$}}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{6}
+
+\begin{document}
+
+\title{Surface participation of superconducting circuits from two capacitance calculations}
+
+\author{Joseph Yaker}
+\email[Corresponding author: ]{joey.yaker@gmail.com}
+\address{Northwestern University, Evanston, Illinois 60208, USA}
+\author{Nicolas Dirnegger}
+\address{Department of Electrical and Computer Engineering, UCLA, Los Angeles, CA, USA}
+
+\begin{abstract}
+The contribution of a thin dielectric layer to loss in a superconducting circuit is proportional to its surface participation, the fraction of electric energy stored in the layer. Direct evaluation typically requires resolving nanometer-scale features in millimeter-scale circuits. We instead infer surface participation from the sensitivity of capacitance to small displacements of the metal edges. This sensitivity and the electric energy stored near the edges depend on the same integral of the squared edge-field amplitude. We obtain the sensitivity from two capacitance calculations by expanding and contracting the metal pattern by about \(1\,\mu\mathrm{m}\). The one remaining length, an inner cutoff set by the edge profile, is calibrated once for each interface and fabrication process. For six complete qubit layouts, the predicted metal--substrate participations agree with boundary-element calculations to within 4\%. Together, the two finite-element calculations take about a minute. A learned capacitance model reduces this time to about a second, with participation estimates within 10\% of boundary-element values for six rectangular-pad layouts. The same sensitivity predicts frequency shifts due to over-etching, allowing layouts of equal capacitance to be compared in terms of surface participation and etch tolerance.
+\end{abstract}
+
+
+\maketitle
+
+\section{Introduction}
+Two-level defects in nanometer-thick dielectric layers at the
+metal--substrate (MS), substrate--air (SA) and metal--air (MA)
+interfaces can limit the relaxation time $T_1$ of superconducting
+qubits~\cite{gao2008,muller2019,wang2015,crowley2023}.
+A dielectric layer $i$ contributes $p_i\tan\delta_i$ to the
+inverse quality factor $1/Q=1/(\omega T_1)$, where $\tan\delta_i$ is its loss
+tangent. The surface participation $p_i$ is the fraction of the total electric energy
+stored in that layer. Surface participation is therefore widely used to compare qubit geometries and estimate dielectric loss~\cite{gambetta2017,ganjam2024}.
+
+Direct calculation of $p_i$ in a millimeter-scale circuit
+requires resolving the electric field in dielectric layers
+only a few nanometers thick, with particularly fine
+resolution near the metal edges, where the field diverges
+in the ideal-sheet limit.
+Existing approaches combine coarse three-dimensional
+solutions with finely resolved two-dimensional
+cross-sections~\cite{wang2015}, employ conformal
+maps~\cite{murray2018,martinis2022}, extrapolate across
+successively refined meshes~\cite{lunin2025}, or use
+specialized boundary-integral
+solvers~\cite{sesq2026,nist2026}.
+Many layouts can satisfy the same capacitance and coupling requirements yet differ substantially in surface participation. Evaluating each candidate directly can make layout optimization computationally expensive.
+
+By comparison, capacitance can be calculated with
+micrometer-scale mesh elements using standard electrostatic
+solvers, and capacitances for complete qubit layouts are
+also available from databases and learned
+models~\cite{squadds2024,qcap2026}.
+Estimating surface participation from these calculations
+would allow dielectric loss to be evaluated alongside
+other circuit parameters during design.
+
+At a fixed voltage, capacitance determines the total electric energy stored in a circuit but reveals little about how much of that energy resides near material interfaces. We show that the sensitivity of capacitance to small displacements of the metal edges provides this information.
+
+Let $b$ denote a uniform outward displacement of the metal
+pattern in the plane of the substrate, with the edges
+facing the junction gap held fixed. The resulting
+change in capacitance [Eq.~(\ref{eq:dcdb})] and the
+energy stored in a thin dielectric layer near the edges [Eq.~(\ref{eq:edgelayer})] depend on the
+integral of the squared edge-field amplitude. Eliminating the common integral yields an estimate
+of the surface participation,
+\begin{equation}
+p=KX\ln\frac{R}{r_0},\qquad
+X=\frac{\partial\ln C}{\partial b},\qquad
+K=\frac{t}{\pi}\,
+\frac{\varepsilon_\mathrm{eff}}{\eo+\es},
+\label{eq:rule}
+\end{equation}
+where $X$ is the capacitance sensitivity, $C$ is the
+capacitance of the qubit mode, $t$ and
+$\el$ are the thickness and permittivity of the dielectric
+layer, $\es$ is the substrate permittivity, and
+$\varepsilon_\mathrm{eff}$ is given in
+Eq.~(\ref{eq:edgelayer}).
+
+We calculate the capacitances $C_+$ and $C_-$ of two
+layouts obtained by expanding and contracting the metal
+pattern by the same distance $b$. The capacitance
+sensitivity is then given by the central difference
+\begin{equation}\label{eq:central_difference}
+X\simeq\frac{\ln(C_+/C_-)}{2b}.
+\end{equation}
+Relative numerical errors common to both calculations
+cancel in the capacitance ratio (Sec.~\ref{sec:runs}).
+For geometries in which the gaps and conductor widths
+differ by no more than a factor of ten, the geometric
+outer cutoff can be estimated as $R\approx0.6/X$
+(Sec.~\ref{sec:lengths}). In contrast, the inner cutoff
+$r_0$ depends on the microscopic edge profile and is
+calibrated once per interface and fabrication process.
+At the MA interface, this calibration also accounts for
+the contribution of the film sidewalls.
+Figure~\ref{fig:fit} places the two calculations in the
+circuit-design workflow.
+
+\begin{figure*}
+\input{figures/fit.tex}
+\caption{Incorporating surface participation into the
+circuit-design workflow. Solid lines indicate the existing
+design steps. Dashed lines indicate two additional
+capacitance calculations with the metal edges displaced
+by $+b$ and $-b$. The resulting capacitance sensitivity
+provides estimates of surface participation and etch
+tolerance, as well as a correction to coarse-mesh
+eigenmode simulations. The inner cutoff $r_0$ is
+calibrated once per interface and fabrication process.}
+\label{fig:fit}
+\end{figure*}
+
+For the transmon with one neighboring qubit shown in
+Fig.~\ref{fig:steps}, displacements of $\pm1.5\um$
+yield $C_+=60.05$\,fF and $C_-=56.65$\,fF.
+These values give $X=0.0194\um^{-1}$ and an estimated
+outer cutoff of $R=31\um$. A $3\nm$ MS layer with
+$\el=10\,\eo$ on silicon ($\es=11.45\,\eo$) has
+$K=1.01\times10^{-3}\um$. With $r_0=16.5\nm$
+(Sec.~\ref{sec:cells}), the predicted participation is
+$p_\mathrm{MS}=1.47\times10^{-4}$, within 1\% of
+an independent boundary-element calculation.
+The two capacitance calculations take about a minute
+with a finite-element solver~\cite{palace} or about a
+second with a learned capacitance model~\cite{qcap2026}.
+
+
+\begin{figure*}
+\begin{minipage}[t]{0.52\textwidth}
+{\raggedright\footnotesize (a)\par}
+\vspace{3pt}
+\centering
+\input{figures/steps_offset.tex}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+{\raggedright\footnotesize (b)\par}
+\vspace{3pt}
+\centering
+\includegraphics{figures/steps_c.pdf}
+\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.52\textwidth}
+{\raggedright\footnotesize (c)\par}
+\vspace{3pt}
+\centering
+\includegraphics{figures/steps_gain.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+{\raggedright\footnotesize (d)\par}
+\vspace{3pt}
+\centering
+\input{figures/steps_chain.tex}
+\end{minipage}
+\caption{Estimating surface participation from two
+capacitance calculations for a transmon with one
+neighboring qubit.
+(a) Expanded (dashed) and contracted (dotted) metal
+patterns. The displacement $b$ is exaggerated for clarity.
+The facing ends of the junction leads remain fixed.
+(b) Dependence of $\ln C$ on the edge displacement $b$.
+The slope gives the capacitance sensitivity $X$. Large
+markers indicate the two calculations at $b=\pm1.5\um$.
+(c) Change in electric energy density $0.25\um$ below
+the metal following an outward displacement of $1.5\um$.
+Regions of increased (red) and decreased (blue) energy
+density lie predominantly near the metal edges, where
+the surface layers store most of their electric energy
+[Eqs.~(\ref{eq:edgelayer}) and~(\ref{eq:dcdb})].
+(d) Calculation of the MS participation from the two
+capacitances. An independent boundary-element calculation
+gives $p_\mathrm{MS}=1.47\times10^{-4}$.}
+\label{fig:steps}
+\end{figure*}
+
+With $R$ computed from the gap and conductor width,
+Eq.~(\ref{eq:rule}) reproduces the exact participations
+of coplanar lines investigated here to within 1\% (Sec.~\ref{sec:lengths}).
+For capacitor pads and transmon geometries, the predicted
+MS participations agree with independent numerical
+reference calculations to within about 2\% and 6\%,
+respectively. For the six complete qubit layouts,
+agreement with the boundary-element reference is within
+4\% (Secs.~\ref{sec:shapes} and~\ref{sec:cells}).
+
+Differences in capacitance sensitivity can thus guide
+layout optimization at fixed capacitance. Increasing the
+separation between the transmon pads from 20 to $100\um$,
+for example, lowers the predicted MS participation by
+one-third and makes the qubit frequency less sensitive to
+over- or under-etching
+(Fig.~\ref{fig:trend}). We also use the capacitance
+sensitivity to correct participation estimates from
+coarse-mesh eigenmode simulations (Sec.~\ref{sec:mesh}).
+
+\section{Theory}
+
+We first relate the energy stored in a thin dielectric layer
+to the change in capacitance when the conducting surface
+beneath it is displaced. Extending the argument to the edges
+of thin metal films then yields Eq.~(\ref{eq:rule}).
+
+\subsection{Displacement of a conducting surface}
+
+Consider a conducting surface coated with a thin
+dielectric layer of thickness $t$ and permittivity
+$\el$. At the conducting surface, the normal component of the
+electric displacement equals the surface charge density
+$\sigma$ and remains approximately constant across the
+layer. With this approximation, the electric energy
+stored in the layer is
+\begin{equation}
+U=\frac{t}{2\el}\int\sigma^2\,\dd A .
+\label{eq:layer}
+\end{equation}
+Suppose a portion $S$ of the conducting surface is
+displaced outward by $\delta b$ into a medium of
+permittivity $\varepsilon_a$. At fixed voltage $V$,
+the electric energy $\tfrac12CV^2$ increases by
+$\sigma^2/(2\varepsilon_a)$ per unit volume swept out
+by the displacement. Eliminating $\int_S\sigma^2\,\dd A$ from
+Eq.~(\ref{eq:layer}) using this relation and normalizing
+by $\tfrac12CV^2$ gives the surface participation
+of the layer on $S$,
+\begin{equation}
+p_S=\frac{\varepsilon_a}{\el}\;t\;\frac{\partial\ln C}{\partial b_S},
+\label{eq:face}
+\end{equation}
+which is the relation obtained for coated
+waveguides~\cite{unger1957} and the dielectric
+counterpart of Wheeler's incremental-inductance
+rule~\cite{wheeler1942}.
+
+For a system of several conductors, $C$ is the
+capacitance of the qubit mode: the effective capacitance
+seen by the junction, obtained by minimizing the electric
+energy over the potentials of the floating conductors.
+A fixed junction capacitance contributes to $C$ but
+leaves $\partial C/\partial b$ unchanged.
+
+For thin metal films, however, applying
+Eq.~(\ref{eq:face}) is nearly as demanding as calculating
+the participation directly. Charge is concentrated near
+the edges, and displacing the film faces still requires
+resolving the film thickness $T\approx0.1\um$ across a
+millimeter-scale circuit. Displacing the edges in the
+substrate plane instead avoids this requirement.
+
+\subsection{Displacement of a metal edge}
+
+\begin{figure}
+{\raggedright\footnotesize (a)\par}\vspace{3pt}
+{\centering\input{figures/why_edge.tex}\par}\vspace{8pt}
+{\raggedright\footnotesize (b)\par}\vspace{3pt}
+{\centering\includegraphics{figures/why_lines.pdf}\par}
+\caption{Relationship between the edge field and
+surface participation.
+(a) Schematic, not to scale. The surface charge density
+near a metal edge
+varies as $\kappa/\sqrt{r}$. Displacing the edge by
+$b$ shifts the charge distribution. The energy stored
+in a thin surface layer depends logarithmically on
+the ratio of the outer cutoff $R$ to the inner
+cutoff $r_0$.
+(b) Surface participation of a thin layer under or on
+the metal of a coplanar line (MS or MA, which coincide
+after normalization), integrated beyond a
+distance $r$ from each edge and normalized by $KX$.
+The participation and capacitance sensitivity are
+obtained from the exact electric field and
+capacitance, respectively. For gap-to-width ratios
+from 1:10 to 10:1, the normalized participations follow
+$\ln[0.6/(Xr)]$. The logarithmic slope agrees with
+the predicted value to within one part in $10^4$
+over ratios from 1:100 to 100:1.}
+\label{fig:why}
+\end{figure}
+
+Consider the edge of an infinitesimally thin conducting
+sheet [Fig.~\ref{fig:why}(a)], with polar coordinates
+$(r,\theta)$ centered on the edge and the metal at
+$\theta=\pm\pi$. Near the edge, the potential and electric
+field magnitude are
+\begin{equation}
+\psi=\kappa\sqrt{r}\cos(\theta/2), \quad |E|=\frac{\kappa}{2\sqrt{r}}.
+\end{equation}
+Symmetry of the local solution about $\theta=0$, where
+the substrate is exposed, ensures that its form is
+unchanged by the substrate. Dependence on the circuit
+geometry enters through the amplitude $\kappa(s)$, with
+$s$ the arc length along the metal edge.
+
+On the two faces of the sheet, the field is normal, and
+the surface charge densities at the MS and MA interfaces
+have magnitudes $\es|E|$ and $\eo|E|$, respectively.
+Along the exposed substrate, the field is tangential and
+therefore continuous across the SA layer. Integrating the
+electric energy density from the inner cutoff $r_0$ to
+the outer cutoff $R$ gives the energy stored in the layer
+per unit length of edge,
+\begin{equation}
+\frac{\dd U}{\dd s}=\frac{t\,\varepsilon_\mathrm{eff}}{8}\,\kbox\,\ln\frac{R}{r_0},\quad
+\varepsilon_\mathrm{eff}=\begin{cases}\es^2/\el&\text{MS}\\ \eo^2/\el&\text{MA}\\ \el&\text{SA.}\end{cases}
+\label{eq:edgelayer}
+\end{equation}
+With $|E|\propto1/\sqrt{r}$, the electric energy density
+varies as $1/r$, and the logarithmic dependence reflects
+the equal contributions to $\dd U/\dd s$ from each
+decade of distance between $r_0$ and $R$.
+
+To calculate the change in capacitance, we advance the
+metal edge by a distance $\delta$ and measure $x$ from the
+original edge along the direction of displacement. Before
+the displacement, the potential on the newly covered
+strip, relative to the conductor, has magnitude
+$\kappa\sqrt{x}$. After the displacement, the charge
+density on the strip, summed over the two faces of the
+sheet, has magnitude $(\eo+\es)\kappa/(2\sqrt{\delta-x})$.
+Following Irwin's crack-closure
+argument~\cite{irwin1957}, we obtain the change in
+electric energy per unit length of edge by integrating
+half the product of this potential and charge density
+over the strip $0<x<\delta$. Using
+\begin{equation}
+    \int_0^\delta\sqrt{\frac{x}{\delta-x}}\,\dd x =\frac{\pi\delta}{2}
+\end{equation}
+and integrating along the displaced edges gives
+\begin{equation}
+\frac{\partial C}{\partial b}=\frac{\pi}{4}\,\frac{\eo+\es}{V^2}\oint\kbox\,\dd s ,
+\label{eq:dcdb}
+\end{equation}
+consistent with the shape derivative obtained for flat
+conductors in a uniform medium~\cite{muratov2022}.
+
+Equations~(\ref{eq:edgelayer}) and~(\ref{eq:dcdb})
+share the same dependence on the squared edge-field
+amplitude $\kappa^2$. We can therefore obtain
+$\oint\kappa^2\,\dd s$ from the capacitance derivative
+$\partial C/\partial b$ without resolving the field
+near the edges. For a common outer cutoff $R$, integrating
+Eq.~(\ref{eq:edgelayer}) along the edges and normalizing by
+the total electric energy $\tfrac12CV^2$ gives the surface
+participation. Eliminating $\oint\kappa^2\,\dd s$ using
+Eq.~(\ref{eq:dcdb}) then yields Eq.~(\ref{eq:rule}).
+Figure~\ref{fig:why}(b) tests Eq.~(\ref{eq:rule}) on
+coplanar lines, whose electric field and capacitance are
+known analytically.
+
+In a general layout, each edge $e$ has its own outer
+cutoff $R_e$ and contributes $X_e$ to the total
+capacitance sensitivity. Summing over edges with a common
+inner cutoff $r_0$ gives
+\begin{equation}
+p=K\sum_e X_e\ln\frac{R_e}{r_0}.
+\end{equation}
+A single effective outer cutoff $R$, the weighted geometric
+mean of the $R_e$, reproduces this sum exactly
+(Appendix~\ref{app:outer-length}); the approximation enters
+only when $R$ is estimated, for example as $0.6/X$.
+
+
+\subsection{Outer and inner cutoff lengths}
+\label{sec:lengths}
+
+The outer cutoff $R$ is the geometric length over which
+the $\sqrt{r}$ dependence of the potential holds. For a
+conducting disk, $RX=1/2$; for coplanar lines whose gap
+and conductor width differ by no more than a factor of
+ten, $RX$ ranges from about 0.5 to 0.75. Taking $RX\approx0.6$ from this range
+(Appendix~\ref{app:outer-length}) gives $R\approx0.6/X$,
+an estimate that requires only the capacitance
+sensitivity and reproduces the exact participations of
+these lines to within 3\%. When the gap $g$ and
+conductor width $w$ of a coplanar line are known, setting
+$R=gw/\sqrt{g^2+w^2}$ in Eq.~(\ref{eq:rule}) brings the
+predictions within 1\% of the exact values for
+gap-to-width ratios from 1:100 to 100:1. Because $R$
+enters logarithmically, a factor-of-two error in $R$
+changes the predicted participation by about 10\% for
+the layouts considered here. The quoted relative errors apply to the range of absolute dimensions investigated here, with $r_0=16.5\,\mathrm{nm}$. For a fixed gap-to-width ratio, the relative error also depends on the absolute geometric scale through $\ln(R_{\mathrm{eff}}/r_0)$, as shown in Eq.~(B6).
+
+The inner cutoff $r_0$ marks where the idealized
+$\sqrt{r}$ dependence of the potential breaks down near
+the physical metal edge. For an infinitesimally
+thin sheet, integrating the unperturbed field through
+the dielectric layer gives $r_0=t/(2e)$, or
+$t/(\sqrt{2}\,e)$ when only the normal field component
+is included. At a fabricated metal edge, $r_0$ follows
+from a two-dimensional calculation of the edge profile or
+from a calibration on a structure of known participation.
+Conductor-loss calculations determine a stopping distance
+at metal edges in the same way~\cite{lewin1984,holloway1994}.
+
+Table~\ref{tab:c} lists the process constants
+$c=\ln(1\um/r_0)$ obtained from two-dimensional
+calculations of the edge profiles considered here.
+Averaging $c$ over the two faces of a film of thickness
+$T$ without a substrate gives $r_0=T/290.4$, within 0.2\%
+of Lewin's result $T/(4\pi e^\pi)=T/290.8$~\cite{lewin1984}.
+For films on silicon and sapphire, we exclude the region
+within $3\nm$, one layer thickness, of each corner. There
+the field varies as $r^{-0.475}$, so the layer energy
+converges only as $r^{0.05}$, and within a layer thickness
+the thin-layer picture fails.
+
+For the edge profiles considered here, the film sidewalls account for 40--50\% of the
+MA participation. Since
+an infinitesimally thin sheet has no sidewalls, their
+contribution is absorbed into the calibrated $r_0$.
+When applied to other edge profiles computed in the same
+way, the calibrated value predicts the MA participation
+with errors of $-10$ to $+15\%$.
+
+
+\begin{table}
+\caption{Dimensionless process constants
+$c=\ln(1\um/r_0)$ obtained from two-dimensional
+finite-element calculations~\cite{schoberl1997}.
+These constants enter Eq.~(\ref{eq:rule}) through
+$\ln(R/r_0)=c+\ln(R/1\um)$.
+The metal films have thickness $T$ and square edges.
+The dielectric layers are $3\nm$ thick with
+$\el=10\,\eo$. The substrate permittivities are
+$11.7\,\eo$ for silicon (room temperature; the
+three-dimensional calculations use the low-temperature
+value $11.45\,\eo$) and $10.5\,\eo$ for sapphire. In the
+trench rows, the silicon is etched $0.1\um$ deep beside
+the metal. In the row without a substrate, MS denotes the
+lower face of the film and SA the plane of that face
+outside the metal.}
+
+\label{tab:c}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & MS & SA & MA \\ \hline
+No substrate, $T=0.2\um$ & 4.15 & 4.83 & 10.4 \\
+Silicon, $T=0.1\um$ & 5.23 & 5.62 & 12.2 \\
+Silicon, $T=0.2\um$ & 5.31 & 5.50 & 13.3 \\
+Sapphire, $T=0.2\um$ & 5.25 & 5.47 & 13.1 \\
+Silicon, $T=0.1\um$, trench $0.1\um$ & 4.04 & 5.26 & 10.4 \\
+Silicon, $T=0.2\um$, trench $0.1\um$ & 3.97 & 5.18 & 11.0 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}
+\includegraphics{figures/checks.pdf}
+\caption{Comparison of Eq.~(\ref{eq:rule}) with
+reference calculations based on direct integration
+of the electric field or surface charge density.
+Each of the 135 comparisons corresponds to one
+structure and one dielectric interface.
+(a) Predicted participation against the reference
+value.
+(b) Relative difference between the two calculations.
+The shaded region indicates agreement within 10\%.
+Marker shapes give the reference method: circles,
+closed forms or exact fields; squares, published
+calculations; diamonds, our direct integrals of the
+surface charge; triangles, boundary-element calculations.
+Filled blue markers represent the MS and SA
+interfaces, except for 20 circles that represent all metal faces of thick strips in a uniform medium, evaluated with Eq.~(\ref{eq:rule}) plus the cover contribution where a grounded cover is present. Green markers represent thick metal films evaluated by displacing each conductor face
+[Eq.~(\ref{eq:face})]. Open markers represent the
+MA interface of the lines of Ref.~\cite{acharya2026},
+calibrated on the $60\um$ line of the same set (blue) or
+with constants from our own strip calculations (orange).
+With the strip constants, Eq.~(\ref{eq:rule})
+underestimates the MA participation by 22 to 26\%.}
+\label{fig:checks}
+\end{figure*}
+
+\begin{figure*}
+\includegraphics{figures/systems.pdf}
+\caption{Complete qubit layouts and numerical
+field calculations.
+(a) The six layouts showing the main capacitor
+pads (blue), coupling pads (orange), readout and
+drive structures (green), and tapered junction
+leads (red) within the ground-plane opening
+(gray).
+(b) Eigenmode mesh (Sec.~\ref{sec:mesh}) near a junction
+lead for the layout with one neighboring qubit. The element
+size is $4\um$ along the metal edges and $1\um$
+near the leads (inset).
+(c) Electric field magnitude $|E|$ of the qubit
+mode $0.25\um$ below the metal, in arbitrary units.
+(d) Surface charge density obtained from the
+boundary-element calculation for the region shown
+in (b). Both (c) and (d) use logarithmic scales.}
+\label{fig:systems}
+\end{figure*}
+
+\subsection{Grounded covers and geometric constraints}
+
+A grounded cover introduces an additional length scale through its height $H$
+above the metal pattern. Setting $\varepsilon_a=\eo$ in
+Eq.~(\ref{eq:face}) gives the participation of a
+dielectric layer on the cover,
+$(t\,\eo/\el)|\partial\ln C/\partial H|$. Where the field
+between a pad and the cover is approximately uniform, an
+identical layer on the upper face of the pad has a
+comparable participation, which we add to the MA
+participation from Eq.~(\ref{eq:rule}). For the MS
+interface, we account for the finite cover height by
+limiting the outer cutoff to $R\leq1.3H$, an empirical
+factor not tested for SA.
+
+Geometric size also places a lower bound on the
+capacitance sensitivity of a planar layout. In the
+absence of fixed external lengths that affect the
+capacitance, such as the height of a cover, a uniform
+dilation by a factor $1+\lambda$ scales the geometric
+capacitance $C_\mathrm{geom}$ by the same factor. We define
+$C_\mathrm{geom}$ as the capacitance $C$ excluding the
+fixed junction capacitance. The edge at point $\mathbf{x}$,
+measured from the center of dilation, moves by
+$\lambda\,\mathbf{x}\cdot\mathbf{n}$ along its outward unit
+normal $\mathbf{n}$. Let $M$ denote the set of displaced edges and $F$
+the set of edges held fixed during the capacitance
+calculations. Defining $G(s)=\delta C/\delta b(s)$,
+we obtain
+\begin{equation}
+\begin{aligned}
+    C_{\mathrm{geom}}
+    &= \int_{M\cup F}
+    (\mathbf{x}\cdot\mathbf{n})G(s)\,ds, \quad
+    CX &= \int_M G(s)\,ds.
+\end{aligned}
+\end{equation}
+Provided that the fixed edges make a nonpositive
+contribution to the dilation integral and that
+$\mathbf{x}\cdot\mathbf{n}\leq\rho$ on $M$,
+the nonnegativity of $G(s)$ [Eq.~(8)] implies
+\begin{equation}
+    X \geq \frac{C_{\mathrm{geom}}}{C\rho}.
+\end{equation}
+The derivation and the conditions on the fixed
+edges are given in Appendix \ref{app:outer-length}.
+With $R\approx0.6/X$, the predicted
+participation $p=KX\ln[0.6/(Xr_0)]$ increases with $X$
+whenever $Xr_0<0.2$, which holds for all layouts
+considered here. For a layout of a given size, the estimated participation
+therefore has a floor obtained by setting
+$X=C_\mathrm{geom}/(C\rho)$. This is a bound on the estimate
+rather than the participation itself: an isolated disk,
+which saturates the bound on $X$, has an edge
+participation below the floor
+(Appendix~\ref{app:outer-length}). For the layout with
+one neighboring qubit, the main capacitor pads fit in a
+$400\times400\um$ square. Taking half its diagonal,
+$\rho=283\um$, yields a floor, for dielectric half-spaces,
+of about one-fifth of the predicted participation. The
+readout coupler extends slightly beyond this distance, so
+$\rho$ is a nominal size, and the bound does not cover the
+finite substrate and grounded box of the simulation domain.
+
+\section{Validation} \label{sec: Validation}
+
+We test Eq.~(\ref{eq:rule}) against reference
+calculations based on direct integration of the electric field or surface
+charge density. Reference calculations for coplanar lines use the exact
+analytical charge distribution, whereas two-dimensional
+cross-sections are treated using high-order finite
+elements in NGSolve~\cite{schoberl1997} and boundary
+elements refined to $3\nm$ near each corner. For the capacitor pads, the
+transmon geometries of Ref.~\cite{wang2015} and the
+complete qubit layouts, we use boundary-element
+calculations on a dielectric half-space. Boundary-element meshes of up to 33\,000 rectangular
+elements are progressively refined toward each metal
+edge. From the computed surface charge density, we
+extract the edge-field amplitude $\kappa$ at distances
+between 0.3 and $1.2\um$ from each edge and extrapolate
+the field from $0.3\um$ down to $r_0$ using its
+$1/\sqrt{r}$ dependence. Below $0.3\um$, this reference shares
+the $1/\sqrt{r}$ form and the inner cutoff $r_0$ of
+Eq.~(\ref{eq:rule}). The three-dimensional comparisons therefore test the estimates of $X$ and $R$. Two-dimensional calculations resolve the field down to $3\nm$ and additionally test the near-edge approximation and calibration of $r_0$.
+
+We perform the three-dimensional finite-element
+calculations with Palace~\cite{palace} 0.20.0, on meshes
+generated by Gmsh~\cite{geuzaine2009} 4.15.2.
+The simulation domain consists of a
+$2.4\times2.5$\,mm ground plane on a $0.5$\,mm
+silicon substrate ($\es=11.45\,\eo$), with 1\,mm
+of vacuum above the substrate and grounded outer
+boundaries. We model the metal as an infinitesimally thin
+sheet and use second-order elements of characteristic
+size $h$ along the metal edges and $h/4$ along
+the junction leads.
+
+\subsection{Coplanar lines, pads and transmon shapes}
+\label{sec:shapes}
+
+Across the 135 comparisons in Fig.~\ref{fig:checks},
+spanning three and a half orders of magnitude in surface
+participation, the predictions agree with the reference
+calculations to within 10\% in 127 cases.
+Predictions from Eq.~(\ref{eq:rule}) agree to within
+approximately 2\% with both the analytical MS and SA
+results for long pads~\cite{murray2018} and our direct
+surface-charge integrals for the MS participation of four
+pad pairs. Its MS predictions for the ten transmon geometries
+of Ref.~\cite{wang2015} agree with our direct integrals to
+within 6\%; one length shared by seven of these designs,
+not given in their drawings, was fitted.
+
+To test the transferability of the calibration, we
+consider nine strips for each of eight edge profiles,
+spanning gaps of 10 to $90\um$ and conductor widths of
+60 to $400\um$. Calibrating $r_0$ on a single structure
+for each profile and interface gives participations that
+agree with the two-dimensional reference calculations to
+within 1.5\% for the MS and SA interfaces and 1\% for the
+MA interface.
+
+Calibrated on one transmission line of
+Ref.~\cite{acharya2026}, Eq.~(\ref{eq:rule}) predicts the
+published participations of five other lines to within
+5\% for all three interfaces. With one calibration
+structure per paper and fabrication process, it predicts
+the participations of
+geometries from four further
+studies~\cite{wenner2011,martinis2022,sesq2026,lahtinen2020}
+to within 7\% in 16 of 18 cases and to within 11\% in all
+18. The prediction for a transmission line above a buried
+ground plane~\cite{sesq2026} agrees to within
+approximately 5\%.
+
+For thick metal films, displacing each conductor
+face according to Eq.~(\ref{eq:face}) reproduces the
+reference participations to within 1\%. Adding the cover contribution to Eq.~(\ref{eq:rule}) for
+thick strips in a uniform medium beneath a grounded cover
+overestimates the participation of all metal faces by up
+to 14\%, with the largest discrepancies occurring when the
+cover height $H$ is smaller than $R$.
+We separately test the MS participation of thin strips
+on silicon for five strip pairs and five cover heights
+ranging from $5$ to $200\um$. Without an upper bound on
+$R$, Eq.~(\ref{eq:rule}) gives relative errors of up to
+49\% across these 25 cases. Limiting the outer cutoff
+to $R\leq2H$ reduces the maximum relative error to
+13.5\%. An empirical limit of $R\leq1.3H$, determined
+from the same 25 cases, further reduces it to 7\%.
+
+The eight comparisons outside 10\% are the four MA values
+of the lines of Ref.~\cite{acharya2026} computed with
+constants from our own strips (22 to 26\% low) and the two
+thick-metal strips under covers at 20 and $50\um$
+($+14\%$ and $+10\%$). The remaining two are the widest
+line of Ref.~\cite{lahtinen2020} ($-11\%$) and design D of
+Ref.~\cite{wang2015} compared with its published value
+($-14\%$, against $+0.1\%$ for our direct integral).
+
+
+\begin{table}
+\caption{Contributions of individual circuit components
+to the capacitance sensitivity and surface loss for
+the qubit layout with six neighboring qubits and
+junction leads. Each component's contribution to
+$X$ is obtained by displacing that component alone.
+The corresponding contribution to surface loss is
+calculated from the boundary-element field.
+All values are expressed as percentages.}
+
+\label{tab:groups}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Part & Share of $X$ & Share of the loss \\ \hline
+Pads & 62.5 & 67.3 \\
+Coupling pads & 17.4 & 14.6 \\
+Junction leads & 17.3 & 15.6 \\
+Readout and drive & 2.2 & 1.6 \\
+Ground & 1.1 & 0.9 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Complete qubit layouts}
+\label{sec:cells}
+
+Figure~\ref{fig:systems}(a) shows the six complete
+qubit layouts considered here. Each contains two
+$150\times400\um$ capacitor pads on silicon,
+separated by either 40 or $100\um$. Up to six neighboring
+qubits appear as $20\times100\um$ coupling pads placed
+$30\um$ from the main capacitor pads. Every layout also
+has a readout coupler, $30\um$ beyond one pad, and a
+drive line, both formed from
+$20\um$ traces in $12\um$ slots. The junction leads taper
+from 10 to $4\um$ and face each other across a $6\um$
+junction gap.
+
+
+We calculate $C_\pm$ for displacements of $\pm1.5\um$ with
+$h=5\um$ and add a fixed junction capacitance of 2\,fF to
+each. For the MS interface, we use the equivalent inner cutoff
+$r_0=16.5\nm$ obtained for the lines of
+Ref.~\cite{acharya2026}, with widths and gaps of 3 to
+$60\um$, a $0.1\um$ trench and that paper's material stack
+($\es=11.9\,\eo$; metal thickness $0.1\um$ assumed). This
+cutoff is obtained by requiring the exact field of a flat
+metal sheet to reproduce the MS participation of the real
+edge calculated using two-dimensional finite elements.
+Its value varies by no more than $0.1\nm$ among the four
+lines. Table~\ref{tab:c}
+gives a larger value for its trench row, $17.6\nm$, because
+it leaves out the last $3\nm$ at each corner; integrated to
+the corner, the same strips give $15.7\nm$.
+
+We assume that an offset of the metal pattern leaves the
+junction geometry unchanged and therefore hold the facing
+ends of the junction leads fixed. Displacing these ends
+would contribute 9--14\% of the total capacitance
+sensitivity.
+
+Figure~\ref{fig:systems}(b) displays the eigenmode mesh of
+Sec.~\ref{sec:mesh} near a junction lead, and
+Figs.~\ref{fig:systems}(c) and~\ref{fig:systems}(d) map
+the electric field and the boundary-element surface
+charge density.
+
+\begin{figure}
+\includegraphics{figures/cells.pdf}
+\caption{MS participation of six qubit
+layouts (a) without and (b) with junction leads.
+Five layouts have a pad separation of $100\um$
+and zero, one, two, four or six neighboring qubits.
+The sixth layout has two neighboring qubits and
+a pad separation of $40\um$. Diamonds show the
+predictions of Eq.~(\ref{eq:rule}), and triangles
+show the boundary-element calculations. The predictions
+lie within 4\% of the boundary-element calculations.}
+
+\label{fig:cells}
+\end{figure}
+
+Without junction leads, the predicted MS participation
+is up to 4\% below the boundary-element reference
+[Fig.~\ref{fig:cells}(a)]. Including the leads reduces
+the discrepancy to at most 1.1\%, with one layout 0.3\%
+above the reference [Fig.~\ref{fig:cells}(b)].
+
+Equation~(\ref{eq:rule}) and the boundary-element
+calculations agree that the MS participation rises with
+the number of neighboring qubits. For layouts with
+junction leads, adding one, two, four or six neighbors
+raises the predicted participation by 6\%, 11\%, 17\% and
+25\% relative to the isolated qubit. The corresponding
+boundary-element calculations give increases of 5\%,
+10\%, 17\% and 23\%. Both methods rank the six layouts
+without junction leads in the same order. With leads, only
+two layouts swap places: the one with six neighbors and
+the one with two neighbors and a $40\um$ pad separation,
+whose boundary-element participations differ by 0.07\%.
+
+For layouts with junction leads, the closer agreement
+partly reflects a cancellation of errors: holding the
+facing ends of the junction leads fixed omits
+approximately 7\% of the surface loss from the
+prediction, whereas using a single outer cutoff $R$ for
+the other narrow features overestimates their
+contribution, largely offsetting this deficit. Because the cancellation
+may depend on the width and taper of the junction leads,
+we estimate an uncertainty of approximately 5\% in the
+predicted participation for the layouts considered here.
+
+
+We also consider two other geometries: a grounded cross
+formed from two $300\times24\um$ arms with a coupling
+claw, and a pair of interdigitated combs, each with six
+$20\times80\um$ fingers. For both geometries, the
+predicted participation agrees with the boundary-element
+reference to within 2\%.
+
+Displacing one circuit component at a time yields its
+contribution to $X$; the contributions sum to the total
+capacitance sensitivity to within 1\%. Each component's
+share of $X$ agrees to within five percentage points with
+its share of the surface loss in the boundary-element
+calculation [Table~\ref{tab:groups}]. For the layout with
+six neighboring qubits, the main capacitor pads account
+for 67\% of the calculated surface loss. Although they
+occupy far less area than the main pads, the coupling pads
+and junction leads together account for a further 30.2\%.
+
+\section{Applications}
+
+Beyond surface participation, we use the capacitance
+sensitivity $X$ to correct coarse-mesh simulations, predict
+etch-induced frequency shifts and compare layouts of equal
+capacitance; $X$ can also be measured on fabricated
+transmons. We first examine how the displacement, the mesh
+and a learned capacitance model affect the calculated $X$.
+
+\subsection{Computing the capacitance sensitivity}
+\label{sec:runs}
+
+\begin{figure}
+\includegraphics{figures/choose.pdf}
+\caption{Dependence of the calculated capacitance
+sensitivity on edge displacement and mesh resolution.
+(a) Capacitance sensitivity $X$ of the layout with one
+neighboring qubit as a function of
+the displacement $b$, normalized to its value at
+$b=1.5\um$. Filled markers show central differences
+(the mean of two meshes where both exist), and open
+markers show $X$ calculated on each of two independently
+generated meshes. The central difference varies by less than
+2\% for displacements up to $1.75\um$. One-sided
+differences from $b=0$ (orange circles) vary by less than 5\%.
+(b) Dependence of $X$ on mesh element size for the
+layouts with one (blue) and six (orange) neighboring
+qubits, for displacements of $\pm1.5\um$, normalized to the
+value obtained with $5\um$ elements. The dotted
+line marks the $30\um$ gap width.}
+
+\label{fig:choose}
+\end{figure}
+
+Although relative numerical errors common to both
+capacitance calculations cancel in $C_+/C_-$, even a small
+difference between the errors can produce a substantial
+error in $X$. For the layout
+with one neighboring qubit, $C_+$ and $C_-$ differ by 6\%,
+so a 1\% error in either capacitance alone would change $X$
+by approximately 17\% (Appendix~\ref{app:numerical-error}).
+
+The displacement $b$ must be large enough to
+distinguish the change in capacitance from numerical
+noise, yet small enough to preserve the geometry of
+narrow metal features. For the same layout, the central
+difference stays within 2\% of its value at $b=1.5\um$ for
+displacements between 0.25 and $1.75\um$
+[Fig.~\ref{fig:choose}(a)]. Displacements below $0.5\um$
+make $X$ increasingly dependent on the mesh: at
+$b=0.25\um$, two independently generated meshes yield
+values that differ by 4\%. At the other extreme, a $2\um$
+contraction would reduce the junction leads to zero width
+where they taper to $4\um$.
+
+
+For mesh elements smaller than the $30\um$ gaps
+separating the pads from the coupling pads and the
+readout coupler, the calculated $X$ remains within 1\%
+of the value obtained with $5\um$ elements
+[Fig.~\ref{fig:choose}(b)]. Increasing the element size
+to 1.3 times the gap width leads to an overestimate of
+$X$ by up to 15\%.
+
+
+We also test whether a learned capacitance model makes
+errors that are correlated closely enough between the two
+displaced layouts to cancel in $C_+/C_-$. Across 20 layouts from the QCap dataset~\cite{qcap2026}
+with displacements of $\pm1.5\um$, the capacitance errors
+for the two displaced layouts have a correlation
+coefficient of 0.89. Capacitance sensitivities obtained
+from the model differ from our finite-element values by
+approximately 6\% (root mean square), with a maximum
+difference of 14\%. On three processor cores, the median
+calculation time is 0.4\,s per displaced layout. For
+the six of these layouts with rectangular pads, we compare
+the predicted MS participation with an independent
+boundary-element calculation. With $X$ from QCap,
+Eq.~(\ref{eq:rule}) predicts participations within 10\% of
+the boundary-element values; with $X$ from the
+boundary-element calculation itself, its predictions fall
+3--5\% below them.
+
+
+\subsection{Coarse-mesh corrections}
+\label{sec:mesh}
+
+An existing finite-element simulation may underestimate
+surface participation when its mesh does not resolve the
+field near the metal edges. A mesh with characteristic element size $h$ resolves
+the edge field down to an effective numerical cutoff
+$\beta h$, where the coefficient $\beta$ is calibrated
+once for a given element type and meshing procedure. To
+estimate the energy stored closer to the edge, we extend
+the $1/\sqrt{r}$ dependence of the edge field from
+$\beta h$ down to the inner cutoff $r_0$. The corrected
+participation is then
+\begin{equation}
+p=p_h+KX\ln\frac{\beta h}{r_0},
+\label{eq:refine}
+\end{equation}
+where $p_h$ is the participation obtained directly
+from the mesh.
+
+For second-order elements in two dimensions, we
+obtain $\beta=0.107$. For straight transmission
+lines in our three-dimensional meshes, $\beta$
+ranges from 0.11 to 0.13 for narrow ($18\um$)
+gaps and from approximately 0.10 to 0.18 for
+wider ($90\um$) gaps.
+
+Consider a straight transmission line with a $30\um$
+conductor and $18\um$ gaps. Three-dimensional simulations
+with element sizes of 16, 8 and $4\um$ recover only 29\%,
+37\% and 49\% of its exact participation, respectively.
+Applying Eq.~(\ref{eq:refine}) with the two-dimensional
+value $\beta=0.107$ raises these fractions to 100\%, 98\%
+and 99\%. For the complete qubit layouts, we use $\beta=0.17$,
+calibrated by matching the eigenmode participations of
+earlier test layouts to their boundary-element values.
+On $4\um$ meshes, the uncorrected eigenmode simulations
+for the complete layouts recover 49--51\% of the
+boundary-element participation, whereas the corrected
+results agree to within 5\%.
+
+
+Equation~(\ref{eq:refine}) can be applied directly to the
+eigenmode simulations used for energy-participation
+analysis~\cite{minev2021}. The effective numerical cutoff
+$\beta h$ corresponds to the edge cell in moment-method
+calculations of conductor loss~\cite{huang2021}.
+
+
+\subsection{Etch tolerance and circuit design}
+\label{sec:etch}
+
+\begin{figure}
+\includegraphics{figures/trend.pdf}
+\caption{Effect of pad separation on MS participation
+and on the frequency shift from over-etching, for the
+layout with one neighboring qubit. The capacitance stays
+within 0.4\% of 58.3\,fF at every separation.
+(a) MS participation predicted by Eq.~(\ref{eq:rule})
+(diamonds) and obtained from boundary-element
+calculations (triangles).
+(b) Predicted frequency increase of a $5$\,GHz
+qubit for a uniform over-etch of $0.1\um$.}
+\label{fig:trend}
+\end{figure}
+
+In the harmonic approximation, the resonance
+frequency of a qubit at fixed inductance varies
+as $\omega\propto C^{-1/2}$. A uniform over-etch that
+moves the metal edges back by a distance $\delta$
+therefore raises the frequency by the fraction
+\[
+\frac{\Delta\omega}{\omega}
+\simeq\frac{1}{2}X\delta.
+\]
+For the six qubit layouts with junction leads in
+Fig.~\ref{fig:systems}, an over-etch of $0.1\um$ increases
+the frequency of a $5$\,GHz qubit by 4.5--5.8\,MHz with
+the facing ends of the junction leads held fixed, and by
+5.3--6.5\,MHz if they retreat too.
+
+At fixed capacitance, reducing $X$ can lower both the
+surface participation [Eq.~(\ref{eq:rule})] and the
+etch-induced frequency shift. To illustrate this, we vary
+the separation between the capacitor pads of the layout
+with one neighboring qubit, adjusting their length to keep
+the capacitance within 0.4\% of 58.3\,fF
+(Fig.~\ref{fig:trend}).
+
+Increasing the pad separation from 20 to $100\um$
+reduces the predicted MS participation by one-third
+[Fig.~\ref{fig:trend}(a)] and the frequency shift caused
+by a $0.1\um$ over-etch from 7.7 to 4.9\,MHz
+[Fig.~\ref{fig:trend}(b)]. Beyond a separation of
+$100\um$, neither quantity changes by more than 2\%. At
+separations of 40, 100 and $150\um$, the predicted
+participations agree with boundary-element calculations
+to within 1\% [Fig.~\ref{fig:trend}(a)].
+
+
+\subsection{Experimental applications}
+\label{sec:bias}
+
+Capacitance sensitivity could be determined
+experimentally by comparing two otherwise identical
+transmons~\cite{koch2007}, one with its metal pattern
+expanded uniformly by a distance $b$. Their transition
+frequencies and anharmonicities then provide a measure of
+the difference in capacitance.
+
+For a ratio of Josephson to charging energy
+$E_J/E_C=50$, we calculate the transmon spectrum
+and average over the offset charge. At fixed
+Josephson energy, the anharmonicity $\alpha$ and
+transition frequency $f$ have logarithmic
+sensitivities
+\[
+\frac{\dd\ln|\alpha|}{\dd b}=-1.09X,
+\qquad
+\frac{\dd\ln f}{\dd b}=-0.47X.
+\]
+
+Because it is less sensitive to variations in Josephson
+energy, the anharmonicity is better suited to this
+measurement than the transition frequency. For the layout with one
+neighboring qubit and $E_C/h=332$\,MHz, a 2\% variation in
+$E_J$ changes the transition frequency by approximately
+66\,MHz and the anharmonicity by only 0.7\,MHz. For two transmons with $b=0$ and $2\um$, we estimate
+that the anharmonicity alone determines $X$ to within
+7\%, assuming a measurement uncertainty of 0.3\,MHz and
+a 2\% difference in $E_J$, and accounting for the
+offset-charge dispersion. Fitting the transition frequency and anharmonicity
+simultaneously accounts for the difference in $E_J$
+and reduces the estimated uncertainty in $X$ to 5\%.
+The remaining uncertainty arises from measurement
+error, offset-charge dispersion and a 3\% uncertainty
+in the junction capacitance.
+
+Comparing two transmons in this way is the dielectric
+analog of determining the kinetic-inductance fraction from
+transmission lines of different
+widths~\cite{gao2006,li2022}. The measurement tests the
+calculated capacitance sensitivity $X$ but not the inner
+cutoff $r_0$, which requires a separate calibration.
+
+We also test whether the method used to calculate
+participation changes the fit to measured qubit lifetimes.
+For 17 transmons spanning the ten geometries of
+Ref.~\cite{wang2015}, we fit the published decay rates to
+\[
+\frac{1}{T_1}=a\,p_\mathrm{MS}+\Gamma_0,
+\]
+where $a$ is the fitted slope and $\Gamma_0$ represents
+a contribution to the relaxation rate that is independent
+of $p_\mathrm{MS}$. We perform one fit using the MS participations of the
+pads from Eq.~(\ref{eq:rule}), together with those of the
+leads from Ref.~\cite{wang2015}, and a second fit using
+the participations reported in Ref.~\cite{wang2015}.
+The fitted slopes $a$ differ by less than 1\%. Since the
+length shared by seven of the designs was fitted to the
+published participations (Sec.~\ref{sec:shapes}), the
+comparison is not independent for those designs. Within these limitations, the close agreement between the fitted slopes suggests that capacitance-based estimates of the pad participations may be useful for extracting effective dielectric loss tangents across devices fabricated using a common process.
+
+
+\section{Conclusion}
+
+We have shown that surface participation in planar
+superconducting circuits can be estimated from two
+capacitance calculations. The method exploits the common
+dependence of the electric energy stored near metal edges
+and the capacitance sensitivity on the squared edge-field
+amplitude [Eqs.~(\ref{eq:edgelayer}) and~(\ref{eq:dcdb})].
+
+Calibrating the inner cutoff $r_0$ on a single strip
+allows us to predict the participations of strips with
+different widths and gaps but the same edge profile to
+within 1.5\% for the MS and SA interfaces and 1\% for the
+MA interface. For the six complete qubit layouts of
+Sec.~\ref{sec:cells}, the predicted MS participations
+agree with boundary-element calculations to within 4\%.
+
+The same capacitance sensitivity predicts frequency
+shifts due to over-etching, allowing layouts of equal
+capacitance to be compared in terms of surface
+participation and etch tolerance (Sec.~\ref{sec:etch}).
+It also provides a correction to coarse-mesh eigenmode
+simulations (Sec.~\ref{sec:mesh}). On $4\um$ meshes, uncorrected
+simulations of the six complete qubit layouts recover only
+49--51\% of the boundary-element participation. Applying
+Eq.~(\ref{eq:refine}) brings the estimates within 5\%
+of the reference values.
+
+The method applies most directly to the MS and SA
+interfaces of planar circuits. At the MA interface, the calibrated $r_0$ depends strongly
+on the edge profile, since the film sidewalls account for
+40--50\% of the participation in our calculations (Sec.~\ref{sec:lengths}). Narrow junction
+leads introduce an estimated uncertainty of approximately
+5\% for the layouts considered here. For coplanar lines
+whose gap $g$ and conductor width $w$ differ by more than a
+factor of ten, $R=gw/\sqrt{g^2+w^2}$ should replace the
+estimate $R\approx0.6/X$ (Sec.~\ref{sec:lengths}).
+
+For metal features narrower than about $1\um$, which
+remain untested, the outer cutoff of each edge is likely
+determined by the width rather than by $0.6/X$. We have not treated the junction
+itself~\cite{smirnov2024}, rough or undercut edges, or
+dielectric layers whose properties vary between edges. Bulk dielectric loss,
+vortices and radiation also lie outside the model.
+Displacing one component at a time apportions the surface
+loss among circuit components (Table~\ref{tab:groups}), but
+resolving its distribution within a component still
+requires a field calculation.
+
+An experimental test would be to compare the relaxation
+times of transmons fabricated using the same process
+and designed to have similar capacitances but different
+capacitance sensitivities. Such a comparison would test
+whether the predicted differences in surface participation
+account for the observed differences in relaxation rates.
+
+By reducing the calculation of surface participation to
+two capacitance calculations and a calibrated inner
+cutoff, this method allows dielectric loss to be
+considered alongside capacitance and coupling during
+the design of superconducting circuits.
+
+\section*{Data and code}
+
+Code, data and the scripts that generate every figure and
+number are available at
+\url{https://github.com/joeyyaker/capsurf}. Given two
+capacitance matrices, the command \texttt{python -m capsurf}
+returns $X$, $p$ and the frequency shift from a $0.1\um$
+over-etch. A Zenodo DOI for the release will follow.
+
+\section*{AI Use Disclosure}
+
+Claude (Anthropic; models Opus 5.5, Opus 5.6, Fable 5.2 and
+Sonnet 5.5, used through Claude Code) assisted with writing
+and debugging the code, running the simulations, analyzing
+the data, preparing the figures, checking derivations, and
+drafting and editing the text. The authors directed the work,
+compared the results with closed-form, published and
+independently computed references, reviewed all AI output,
+and take full responsibility for the content.
+
+\appendix
+
+\section{Numerical error and mesh cancellation}
+\label{app:numerical-error}
+
+To examine the numerical error associated with extracting
+surface participation from two capacitance calculations,
+we write the computed capacitances as
+\begin{equation}
+    \Tilde{C}_\pm = C_\pm (1+\eta_\pm),
+\end{equation}
+where $C_\pm=C(\pm b)$ are the capacitances of the displaced layouts and $\eta_\pm$ the corresponding relative mesh errors. Let $X=\left.\partial_u\ln C(u)\right|_{u=0}$ denote the capacitance sensitivity at the nominal geometry and $X_b=\ln(C_+/C_-)/(2b)$ its exact central finite-difference approximation. Using Eq.~(2), the extracted capacitance sensitivity is
+\begin{equation}
+    \widetilde{X}_b = X_b
+    + \frac{1}{2b}
+    \ln\left(\frac{1+\eta_+}{1+\eta_-}\right).
+\end{equation}
+Taylor expanding to leading order in the displacement $b$ and the relative mesh errors $\eta_\pm$ gives
+\begin{equation}
+    \widetilde{X}_b-X \simeq
+    \frac{b^2}{6}
+    \left.\frac{\partial^3\ln C(u)}
+    {\partial u^3}\right|_{u=0}
+    +\frac{\eta_+-\eta_-}{2b},
+\end{equation}
+where the first part represents the finite difference error and the second part is the differential mesh error. Thus, large displacements introduce higher-order geometrical corrections, while small displacements amplify differences in mesh errors. The differential mesh error vanishes for identical relative mesh errors. For the numerical example in Fig.~\ref{fig:steps}, with $C_+=60.05\,\mathrm{fF}$ and $C_-=56.65\,\mathrm{fF}$, keeping the mesh contribution to the relative error in $X$ below $1\%$ requires approximately
+\begin{equation}
+    |\eta_+ - \eta_-| < 5.83 \times 10^{-4}.
+\end{equation}
+For these two capacitances, the relative mesh errors must
+therefore agree to within approximately $0.058$ percentage
+points. The individual
+capacitance errors may be considerably larger, provided
+that they are sufficiently correlated between the two
+displaced layouts.
+
+\section{Effective outer cutoff and geometric bound}
+\label{app:outer-length}
+
+\subsection{Effective outer cutoff}
+\label{sec:outer-length-average}
+
+The outer cutoff can differ between a narrow lead and a wide pad. Let \(b_e\) denote the outward displacement of edge \(e\) with all other edges fixed. At the nominal layout we have
+\begin{equation}
+      X_e=\left.\frac{\partial\ln C}{\partial b_e}\right|_{b_e=0}, \quad X=\sum_{e\in M}X_e ,
+  \label{eq:outer-edge-weights}
+\end{equation}
+where \(M\) is the set of edges moved in the two capacitance calculations. Equation~\eqref{eq:dcdb} gives \(X_e\geq 0\). Let \(R_e\) be the outer cutoff at edge \(e\). For an interface with common prefactor \(K\) and inner cutoff \(r_0\), summing Eq.~\eqref{eq:edgelayer} over the edges gives
+\begin{equation}
+  p_{\mathrm{edge}}=K\sum_{e\in M} X_e \ln\!\left(\frac{R_e}{r_0}\right).
+  \label{eq:outer-edge-sum}
+\end{equation}
+For \(X>0\), the weights \(w_e=X_e/X\) sum to unity. We define
+\begin{align}
+  \ln\!\left(\frac{R_{\mathrm{eff}}}{r_0}\right)
+    &=\sum_{e\in M}w_e\ln\!\left(\frac{R_e}{r_0}\right), \quad
+  R_{\mathrm{eff}}&=\prod_{e\in M} R_e^{w_e}.
+  \label{eq:outer-geometric-mean}
+\end{align}
+With this weighted geometric mean, the sum reduces to
+\begin{equation}
+  p_{\mathrm{edge}}=KX\ln\!\left(\frac{R_{\mathrm{eff}}}{r_0}\right).
+  \label{eq:outer-effective-p}
+\end{equation}
+This identity holds for any distribution of the \(R_e\). The two capacitances give a finite-difference estimate of \(X\) but leave the individual \(R_e\) undetermined. For coplanar lines with gap and conductor width within a factor of ten, \(XR_{\mathrm{eff}}\) ranges from about \(0.5\) to \(0.75\). We therefore use \(R_{\mathrm{eff}}\simeq 0.6/X\) to estimate the participation,
+\begin{equation}
+  \widehat p(X)=KX\ln\!\left(\frac{0.6}{Xr_0}\right).
+  \label{eq:outer-estimator}
+\end{equation}
+The error due to this choice of outer cutoff alone is
+\begin{equation}
+  \frac{\widehat p-p_{\mathrm{edge}}}{p_{\mathrm{edge}}} =\frac{\ln[0.6/(XR_{\mathrm{eff}})]}{\ln(R_{\mathrm{eff}}/r_0)} .
+  \label{eq:outer-error}
+\end{equation}
+For example, a factor of two in the outer cutoff changes the participation by about \(9\%\) for \(R_{\mathrm{eff}}=31\um\) and \(r_0=16.5\nm\). To see how the normalization enters, write \(C=C_{\mathrm{geom}}+C_J\), with \(C_J\) a fixed lumped junction capacitance. Then
+\begin{equation}
+  X=\frac{C_{\mathrm{geom}}}{C}\,
+    \frac{\partial\ln C_{\mathrm{geom}}}{\partial b}.
+  \label{eq:outer-dilution}
+\end{equation}
+Adding \(C_J\) at fixed voltage leaves the edge fields and the weights \(w_e\) unchanged. The resulting change in the inferred outer cutoff \(0.6/X\) reflects the approximation in Eq.~\eqref{eq:outer-estimator}.
+
+\subsection{Geometric bound and estimated floor} \label{sec:outer-geometry-bound}
+
+For a flat layout between dielectric half-spaces, a uniform dilation by \(1+\lambda\) multiplies \(C_{\mathrm{geom}}\) by the same factor. This scaling assumes that no fixed external length, such as the distance to a grounded cover, affects the capacitance. At voltage \(V\), Eq.~\eqref{eq:dcdb} gives the capacitance derivative per unit length,
+\begin{equation}
+  G(s)\equiv\frac{\delta C}{\delta b(s)} =\frac{\pi(\eo+\es)}{4V^2}\kappa^2(s)\geq 0 ,
+  \label{eq:outer-local}
+\end{equation}
+where \(\kappa(s)\) is the edge-field amplitude. The displacement \(b\) moves \(M\) and leaves the remaining edges \(F\) fixed, so \(CX=\int_M G(s)\,ds\). A dilation displaces both sets normally by \(\lambda\,\mathbf{x}\cdot\mathbf{n}\), where \(\mathbf{x}\) is measured from the center of dilation and \(\mathbf{n}\) is the outward in-plane normal. Equating terms linear in \(\lambda\) gives
+\begin{equation}
+  C_{\mathrm{geom}}= \int_{M\cup F}(\mathbf{x}\cdot\mathbf{n})G(s)\,ds .
+  \label{eq:outer-dilation}
+\end{equation}
+
+Choose \(\rho>0\) such that \(\mathbf{x}\cdot\mathbf{n}\leq\rho\) on \(M\). If \(F\) is empty or its contribution to the dilation integral is nonpositive, then
+\begin{equation}
+  C_{\mathrm{geom}}\leq\rho\,CX,\quad X\geq X_{\min}\equiv\frac{C_{\mathrm{geom}}}{C\rho}.
+  \label{eq:outer-x-bound}
+\end{equation}
+For two flat lead ends facing one another across the junction gap, placing the origin in the gap gives \(\mathbf{x}\cdot\mathbf{n}\leq0\) on both ends. For fixed \(K\) and \(r_0\),
+\begin{equation}
+  \frac{d\widehat p}{dX} =K\left[\ln\!\left(\frac{0.6}{Xr_0}\right)-1\right].
+  \label{eq:outer-monotonicity}
+\end{equation}
+Hence, for \(0<Xr_0<0.6/\mathrm{e}\), Eq.~\eqref{eq:outer-x-bound} implies
+\begin{equation}
+  \widehat p(X)\geq\widehat p_{\min} \equiv KX_{\min}\ln\!\left(\frac{0.6}{X_{\min}r_0}\right).
+  \label{eq:outer-model-floor}
+\end{equation}
+
+Equation~\eqref{eq:outer-model-floor} bounds the estimate \(\widehat p\). To see why this distinction matters, consider an isolated disk of radius \(a\) with \(C_J=0\). For \(\rho=a\), \(X=X_{\min}=1/a\) and \(R_{\mathrm{eff}}=a/2\), giving
+\begin{equation}
+  \widehat p_{\min}-p_{\mathrm{edge}}^{\mathrm{disk}} =\frac{K}{a}\ln(1.2)>0 .
+  \label{eq:outer-disk-check}
+\end{equation}
+The disk saturates the bound on \(X\), yet its edge participation lies below the estimated floor. For the layout with one neighboring qubit, taking \(\rho=283\um\) as a reference size, \(C=58.3\,\mathrm{fF}\) and \(C_J=2\,\mathrm{fF}\) gives \(X_{\min}\simeq 0.00341\um^{-1}\). With \(X=0.0194\um^{-1}\) and \(r_0=16.5\nm\), we obtain \(\widehat p/\widehat p_{\min}\simeq 4.62\). Here \(\rho\) is a nominal size. Applying the bound to the full layout requires \(\mathbf{x}\cdot\mathbf{n}\leq\rho\) on the readout coupler as well.
+
+\bibliography{refs}
+
+\end{document}

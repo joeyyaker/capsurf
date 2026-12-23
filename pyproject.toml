@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capsurf"
+version = "1.0.0"
+description = "Surface participation of superconducting circuits from two capacitance calculations"
+readme = "capsurf/README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Joseph Yaker" }]
+dependencies = ["numpy", "scipy"]
+keywords = ["superconducting qubits", "surface participation", "dielectric loss", "capacitance", "transmon"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Source = "https://github.com/joeyyaker/capsurf"
+Tutorial = "https://github.com/joeyyaker/capsurf/tree/main/tutorial"
+
+[project.scripts]
+capsurf = "capsurf.__main__:cli"
+
+[tool.setuptools.packages.find]
+include = ["capsurf", "capsurf.*"]
+exclude = ["capsurf.examples", "capsurf.examples.*", "capsurf.derivation", "capsurf.derivation.*"]
+
+[tool.setuptools.package-data]
+capsurf = ["README.md", "examples/data/*"]                                     # the tutorial reads examples/data through files("capsurf")

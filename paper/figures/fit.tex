@@ -1,0 +1,22 @@
+\definecolor{figblue}{HTML}{257DE0}\definecolor{figsoft}{HTML}{666666}\definecolor{figink}{HTML}{191919}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=4.5pt]},
+  box/.style={draw=figink, line width=0.8pt, rounded corners=4pt, align=center, inner sep=5pt},
+  add/.style={box, draw=figblue, dash pattern=on 3pt off 1.5pt},
+  flow/.style={->, line width=0.7pt, figink},
+  addflow/.style={->, line width=0.7pt, figblue, dash pattern=on 3pt off 1.5pt}]
+% design loop already in use
+\node[box, minimum width=2.6cm, minimum height=1.9cm] (lay) at (1.3,3.9) {\textbf{\small Layout}\\[5pt] the metal pattern};
+\node[box, minimum width=4.8cm, minimum height=2.3cm] (ext) at (6.2,3.9) {\textbf{\small Capacitance extraction}\\[4pt] any tool: finite elements (Palace),\\ Q3D, boundary elements,\\ a database or a learned model\\ (SQuADDS, QCap)};
+\node[box, minimum width=3.0cm, minimum height=1.9cm] (cir) at (11.1,3.9) {\textbf{\small Circuit model}\\[5pt] $f$, $\alpha$, couplings};
+\draw[flow] (lay) -- (ext);
+\draw[flow] (ext) -- (cir);
+\draw[flow] (cir.north) to[out=160, in=20, looseness=0.6] node[above, text=figsoft] {adjust the layout} (lay.north);
+\node[anchor=north west, align=left, text=figsoft, font=\footnotesize\itshape] at (0,2.4) {the design loop\\ already in use};
+% added
+\node[add, minimum width=4.8cm, minimum height=1.95cm] (one) at (6.2,0.95) {\textbf{\small\color{figblue} Added: two more runs}\\[4pt] the same extraction, every edge\\ offset by $\pm b$ (junction gap kept)\\ $\Rightarrow\ X=\ln(C_+/C_-)/2b$};
+\node[add, minimum width=8.1cm, minimum height=1.95cm] (loss) at (13.55,0.95) {\textbf{\small\color{figblue} Surface loss and etch tolerance}\\[4pt] $p=KX\ln(R/r_0)$ under the metal and on the substrate\\ $1/T_1\ni\omega p\tan\delta$;\enspace rank layouts;\enspace $\delta f/f=\tfrac12 X\delta$\\ a coarse eigenmode mesh: $p_h+KX\ln(\beta h/r_0)$};
+\draw[addflow] (ext) -- (one);
+\draw[addflow] (one) -- (loss);
+\draw[addflow] (loss.north) to[bend right=20] node[right=3pt, text=figblue] {into the design} (cir.south east);
+\node[anchor=north east, align=right, text=figsoft] at (17.6,4.6) {$r_0$: once per interface\\ and process, from one\\ known structure};
+\end{tikzpicture}
