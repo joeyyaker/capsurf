@@ -10,6 +10,6 @@ authors:
     given-names: Nicolas
     affiliation: "University of California, Los Angeles"
 version: "1.0.0"
-date-released: 2026-12-17      # replace with the release date
+date-released: 2026-12-23
 license: MIT                   # the code; not the paper
 # preferred-citation: add the arXiv identifier once it exists
