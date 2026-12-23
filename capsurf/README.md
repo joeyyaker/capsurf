@@ -16,7 +16,7 @@ Simulation only: every test is against other calculations. The rule is the diele
 pip install capsurf
 ```
 
-Needs Python 3.10 or later, numpy and scipy.
+Needs Python 3.10 or later, numpy and scipy. Version 1.0.0 is archived at https://doi.org/10.5281/zenodo.25557635.
 
 ## Use it
 
