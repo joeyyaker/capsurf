@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the preprint."
-title: "Surface participation of superconducting circuits from two capacitance calculations"
+message: "If you use this code, please cite the paper."
+title: "CapSurf: code and data for \"Surface participation of superconducting circuits from two capacitance calculations\""
 authors:
   - family-names: Yaker
     given-names: Joseph
@@ -12,4 +12,13 @@ authors:
 version: "1.0.0"
 date-released: 2026-12-23
 license: MIT                   # the code; not the paper
-# preferred-citation: add the arXiv identifier once it exists
+preferred-citation:            # add the arXiv identifier once it exists
+  type: article
+  title: "Surface participation of superconducting circuits from two capacitance calculations"
+  authors:
+    - family-names: Yaker
+      given-names: Joseph
+      orcid: "https://orcid.org/0000-0001-7393-1189"
+    - family-names: Dirnegger
+      given-names: Nicolas
+  year: 2026

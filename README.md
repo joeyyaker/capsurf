@@ -54,4 +54,4 @@ sh paper/build.sh                     # also needs a LaTeX install with REVTeX 4
 See `CITATION.cff`.
 
 - **Code:** MIT License, see `LICENSE`.
-- **Paper** (the text and figures in `paper/`, and the PDF built from them): © 2026 the authors, all rights reserved. The MIT License does not cover it; it is here so that the numbers and figures can be checked and rebuilt.
+- **Paper** (the text and figures in `paper/`, and the PDF built from them): © 2026 the authors, all rights reserved. The MIT License does not cover it; it is here so that the numbers and figures can be checked and rebuilt. Release archives (the zip files on GitHub and Zenodo) leave out its text; clone the repository to build the PDF.
