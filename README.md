@@ -1,6 +1,6 @@
 # Surface participation from two capacitance calculations
 
-Code, data and figures for the preprint *Surface participation of superconducting circuits from two capacitance calculations* (J. Yaker and N. Dirnegger, 2026).
+Code, data and figures for the paper *Surface participation of superconducting circuits from two capacitance calculations* (J. Yaker and N. Dirnegger, 2026), [arXiv:2612.38566](https://arxiv.org/abs/2612.38566).
 
 **The rule in one line.** Solve a layout's capacitance once with every metal edge moved in by b and once moved out by b. With X = ln(C₊/C₋)/2b, the share of electric energy in a thin lossy surface layer is
 
@@ -51,7 +51,7 @@ sh paper/build.sh                     # also needs a LaTeX install with REVTeX 4
 
 ## Citation and license
 
-Please cite the paper (see `CITATION.cff`). The code and data of version 1.0.0 are archived at https://doi.org/10.5281/zenodo.25557635.
+Please cite the paper, [arXiv:2612.38566](https://arxiv.org/abs/2612.38566) (see `CITATION.cff`). The code and data of version 1.0.0 are archived at https://doi.org/10.5281/zenodo.25557635.
 
 - **Code:** MIT License, see `LICENSE`.
 - **Paper** (the text and figures in `paper/`, and the PDF built from them): © 2026 the authors, all rights reserved. The MIT License does not cover it; it is here so that the numbers and figures can be checked and rebuilt. Release archives (the zip files on GitHub and Zenodo) leave out its text; clone the repository to build the PDF.

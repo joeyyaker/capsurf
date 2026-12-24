@@ -13,7 +13,7 @@ version: "1.0.0"
 doi: 10.5281/zenodo.25557635
 date-released: 2026-12-23
 license: MIT                   # the code; not the paper
-preferred-citation:            # add the arXiv identifier once it exists
+preferred-citation:
   type: article
   title: "Surface participation of superconducting circuits from two capacitance calculations"
   authors:
@@ -23,3 +23,6 @@ preferred-citation:            # add the arXiv identifier once it exists
     - family-names: Dirnegger
       given-names: Nicolas
   year: 2026
+  journal: "arXiv:2612.38566"
+  doi: 10.48550/arXiv.2612.38566
+  url: "https://arxiv.org/abs/2612.38566"

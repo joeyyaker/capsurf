@@ -1,6 +1,6 @@
 # CapSurf: surface loss from two capacitance runs
 
-The derivation and every test are in the paper ([`paper/main.tex`](https://github.com/joeyyaker/capsurf/blob/main/paper/main.tex)); a worked walk-through is the [tutorial](https://github.com/joeyyaker/capsurf/tree/main/tutorial). This page is how to use it and where it fails.
+The derivation and every test are in the paper ([arXiv:2612.38566](https://arxiv.org/abs/2612.38566)); a worked walk-through is the [tutorial](https://github.com/joeyyaker/capsurf/tree/main/tutorial). This page is how to use it and where it fails.
 
 **In:** the capacitance matrix of a drawing, once with every metal edge moved in by a little and once moved out.
 **Equation:** p = (t/π) · ε_eff/(ε₀+ε_s) · X · [ln(0.6/X) + c], with X = ∂ln C/∂b.

@@ -1,6 +1,6 @@
 # CapSurf tutorial
 
-Surface participation of superconducting qubits from two capacitance calculations: a short, runnable introduction to the method of J. Yaker and N. Dirnegger, *Surface participation of superconducting circuits from two capacitance calculations* (2026) and the `capsurf` package.
+Surface participation of superconducting qubits from two capacitance calculations: a short, runnable introduction to the method of J. Yaker and N. Dirnegger, *Surface participation of superconducting circuits from two capacitance calculations* (2026, [arXiv:2612.38566](https://arxiv.org/abs/2612.38566)) and the `capsurf` package.
 
 ## The method
 
